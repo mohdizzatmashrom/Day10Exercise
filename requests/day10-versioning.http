@@ -80,3 +80,11 @@ Authorization: Bearer PASTE_USER_TOKEN_HERE
 ### ============================================================
 GET {{baseUrl}}/api/v1/reports/tickets-by-priority
 Authorization: Bearer PASTE_USER_TOKEN_HERE
+
+
+### ============================================================
+### Day 10 Exercise 4: API Documentation Endpoint
+### Returns a JSON list of all API endpoints (public, no token needed)
+### Expect: 200 OK
+### ============================================================
+GET {{baseUrl}}/api/docs

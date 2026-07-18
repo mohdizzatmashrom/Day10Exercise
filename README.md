@@ -91,3 +91,36 @@ any given moment.
 In short, this report transforms raw ticket data into a clear priority heatmap, giving
 the support manager the evidence they need to put the right people on the right problems
 at the right time.
+
+---
+
+# Day 10 Exercise 4: API Documentation Endpoint
+
+## Reflection Question
+
+> Why is API documentation useful before frontend integration?
+
+### Answer
+
+An API documentation endpoint acts as a **single source of truth** that frontend developers
+can query at any time to discover exactly what the backend offers, without having to dig
+through source code or rely on outdated wiki pages.
+
+- **Faster onboarding** — new frontend developers hit `GET /api/docs` and immediately see
+  every available route, its HTTP method, required access level, and a short description,
+  eliminating guesswork and reducing the back-and-forth with the backend team.
+- **Contract clarity** — the documentation defines the expected request method, path, and
+  authorization requirements for each endpoint, so frontend engineers know precisely what
+  headers, bodies, and tokens to send before writing a single line of fetch code.
+- **Fewer integration bugs** — when the backend team adds, renames, or deprecates an
+  endpoint, the documentation endpoint is updated in the same commit, so the frontend
+  always sees the current state rather than a stale snapshot from a shared document.
+- **Self-service exploration** — developers can test and prototype against the docs
+  endpoint from a browser or HTTP client without needing Postman collections or Swagger
+  UI installed, lowering the barrier to quick experiments and debugging.
+- **Security awareness** — by listing the access level (Public, USER or ADMIN, ADMIN)
+  next to each route, the frontend team immediately knows which pages require login,
+  which buttons to hide for regular users, and which features are admin-only.
+
+In short, an API documentation endpoint bridges the gap between backend and frontend
+teams, turning integration from a coordination bottleneck into a self-service workflow.
