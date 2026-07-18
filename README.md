@@ -23,3 +23,36 @@ giving consumers time to migrate to the versioned endpoint.
 
 In short, running both routes side by side lets a team ship improvements without
 disrupting anyone who already relies on the existing API.
+
+---
+
+# Day 10 Exercise 2: Ticket Report by Status
+
+## Reflection Question
+
+> Why is a grouped report endpoint better than asking the frontend to download all tickets and count them manually?
+
+### Answer
+
+A grouped report endpoint is better because it performs the counting **on the database
+side**, where the data already lives, instead of shipping raw documents over the network
+just to be re-processed in the browser.
+
+- **Less network traffic** — MongoDB aggregation returns only a few `{label, count}`
+  objects instead of potentially thousands of full ticket documents, dramatically
+  reducing payload size and response time.
+- **Lower frontend load** — the browser does not need to iterate, group, or reduce a
+  large array in JavaScript; it simply renders the small summary that arrives from the
+  server.
+- **Single source of truth** — counting logic lives in one place (the backend), so
+  every client — web, mobile, or third-party — sees identical numbers without
+  duplicating grouping logic across different codebases.
+- **Scalability** — as the ticket collection grows, downloading every document becomes
+  slower and more memory-intensive; an aggregation pipeline stays efficient because
+  MongoDB processes the grouping internally using indexes and optimised operators.
+- **Security** — only the aggregated summary is exposed, so sensitive ticket details
+  (titles, descriptions, assignees) are never sent to clients that only need a
+  high-level overview.
+
+In short, a grouped report endpoint keeps the API fast, lean, and consistent while
+letting the database do what it was designed to do — aggregate data efficiently.

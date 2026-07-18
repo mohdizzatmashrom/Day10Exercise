@@ -1,4 +1,4 @@
-### Day 10 Exercise 1 - API Versioning Test Evidence
+### Day 10 Exercise 1 & 2 - API Versioning & Ticket Report Test Evidence
 ### Run the app first: mvn spring-boot:run
 ### Base URL
 @baseUrl = http://localhost:8080
@@ -59,4 +59,14 @@ Content-Type: application/json
 ### Expect: 200 OK (old endpoint is kept and still functional)
 ### ============================================================
 GET {{baseUrl}}/api/tickets
+Authorization: Bearer PASTE_USER_TOKEN_HERE
+
+
+### ============================================================
+### Day 10 Exercise 2: Ticket Report by Status
+### Returns a grouped count of tickets by status
+### Replace PASTE_USER_TOKEN_HERE with the token from Step 1
+### Expect: 200 OK with label/count array
+### ============================================================
+GET {{baseUrl}}/api/v1/reports/tickets-by-status
 Authorization: Bearer PASTE_USER_TOKEN_HERE
