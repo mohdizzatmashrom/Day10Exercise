@@ -12,7 +12,7 @@ public class AppUser {
 
     private String name;
 
-    @Indexed(unique = true, name = "email_1")
+    @Indexed(unique = true)
     private String email;
 
     private String passwordHash;
