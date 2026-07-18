@@ -124,3 +124,60 @@ through source code or rely on outdated wiki pages.
 
 In short, an API documentation endpoint bridges the gap between backend and frontend
 teams, turning integration from a coordination bottleneck into a self-service workflow.
+
+---
+
+# Day 10 Exercise 5: Backend Milestone Review
+
+## Checklist
+
+```text
+[x] Project runs successfully
+[x] MongoDB connection works
+[x] Ticket model uses @Document and @Id
+[x] TicketRepository extends MongoRepository
+[x] Basic CRUD endpoints work
+[x] Filtering works
+[x] Pagination works
+[x] Sorting works
+[x] Duplicate or validation errors return clear responses
+[x] Register endpoint works
+[x] Login endpoint returns JWT
+[x] Protected endpoints reject missing token
+[x] Protected endpoints accept valid token
+[x] Versioned /api/v1 routes exist
+[x] Report endpoint works
+[x] API documentation endpoint exists
+[x] .http file contains test evidence
+```
+
+## Reflection Question
+
+> What is one thing you would improve before connecting this backend to React?
+
+### Answer
+
+One thing I would improve is adding **CORS (Cross-Origin Resource Sharing) configuration**
+so that the React frontend, running on a different port (e.g. `localhost:5173`), can
+communicate with the Spring Boot backend on `localhost:9000` without being blocked by the
+browser's same-origin policy.
+
+Beyond CORS, a few additional improvements would make frontend integration smoother:
+
+- **Global error response format** — standardise every error response into a consistent
+  JSON shape (e.g. `{status, message, errors, timestamp}`) so the React error-handling
+  logic can parse any failure uniformly, whether it comes from validation, authentication,
+  or a 404.
+- **Pagination on v1 ticket routes** — the versioned `TicketV1Controller` currently lacks
+  the `/paged` endpoint that exists on the legacy route. Adding it ensures the React app
+  only uses `v1` endpoints and does not accidentally fall back to legacy routes for paging.
+- **Refresh token mechanism** — the current JWT expires after 60 minutes with no way to
+  silently renew it. Adding a refresh-token flow would prevent the user from being logged
+  out mid-session and improve the React app's user experience.
+- **OpenAPI/Swagger integration** — replacing the hand-maintained `/api/docs` endpoint
+  with SpringDoc OpenAPI would auto-generate interactive documentation, keeping it always
+  in sync with the code and giving the React team a UI to test endpoints directly.
+
+In short, adding CORS is the most immediate blocker to fix, but standardising error
+responses and completing the v1 pagination coverage would make the frontend integration
+significantly smoother.
