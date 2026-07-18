@@ -56,3 +56,38 @@ just to be re-processed in the browser.
 
 In short, a grouped report endpoint keeps the API fast, lean, and consistent while
 letting the database do what it was designed to do — aggregate data efficiently.
+
+---
+
+# Day 10 Exercise 3: Ticket Report by Priority
+
+## Reflection Question
+
+> How could this report help a support manager decide where to assign staff?
+
+### Answer
+
+A ticket-by-priority report gives a support manager an **instant workload snapshot**,
+showing exactly how many HIGH, MEDIUM, and LOW priority tickets are in the system at
+any given moment.
+
+- **Triage and escalation** — if the HIGH count is rising, the manager knows urgent
+  issues are piling up and can immediately reassign senior technicians or escalate
+  resources to clear the backlog before SLAs are breached.
+- **Balanced workload distribution** — by comparing all three priority levels side by
+  side, the manager can shift staff from LOW-priority queues (where there may be spare
+  capacity) to HIGH-priority queues that need more hands, rather than guessing where
+  the pressure points are.
+- **Capacity planning** — over time, consistent patterns in the priority breakdown
+  reveal whether the team is chronically understaffed for high-severity incidents, and
+  can justify hiring, training, or shift-schedule adjustments.
+- **Performance visibility** — a dashboard fed by this endpoint makes it obvious when
+  HIGH tickets drop and LOW tickets rise, signalling that the team is catching up and
+  can rotate back to routine maintenance or improvement work.
+- **Proactive communication** — knowing the exact priority mix lets the manager brief
+  stakeholders with real numbers ("we currently have 4 HIGH and 12 MEDIUM tickets
+  open") rather than vague impressions, leading to faster and better-informed decisions.
+
+In short, this report transforms raw ticket data into a clear priority heatmap, giving
+the support manager the evidence they need to put the right people on the right problems
+at the right time.

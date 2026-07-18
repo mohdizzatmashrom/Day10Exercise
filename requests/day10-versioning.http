@@ -1,7 +1,7 @@
 ### Day 10 Exercise 1 & 2 - API Versioning & Ticket Report Test Evidence
 ### Run the app first: mvn spring-boot:run
 ### Base URL
-@baseUrl = http://localhost:8080
+@baseUrl = http://localhost:9000
 
 
 ### ============================================================
@@ -69,4 +69,14 @@ Authorization: Bearer PASTE_USER_TOKEN_HERE
 ### Expect: 200 OK with label/count array
 ### ============================================================
 GET {{baseUrl}}/api/v1/reports/tickets-by-status
+Authorization: Bearer PASTE_USER_TOKEN_HERE
+
+
+### ============================================================
+### Day 10 Exercise 3: Ticket Report by Priority
+### Returns a grouped count of tickets by priority (LOW, MEDIUM, HIGH)
+### Replace PASTE_USER_TOKEN_HERE with the token from Step 1
+### Expect: 200 OK with label/count array
+### ============================================================
+GET {{baseUrl}}/api/v1/reports/tickets-by-priority
 Authorization: Bearer PASTE_USER_TOKEN_HERE

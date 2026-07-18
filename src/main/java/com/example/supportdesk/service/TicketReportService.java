@@ -40,4 +40,22 @@ public class TicketReportService {
 
         return results.getMappedResults();
     }
+
+    public List<ReportCountResponse> countTicketsByPriority() {
+        logger.info("Generating ticket count report by priority");
+
+        Aggregation aggregation = Aggregation.newAggregation(
+                Aggregation.group("priority").count().as("count"),
+                Aggregation.project("count").and("_id").as("label"),
+                Aggregation.sort(Sort.Direction.ASC, "label")
+        );
+
+        AggregationResults<ReportCountResponse> results = mongoTemplate.aggregate(
+                aggregation,
+                "tickets",
+                ReportCountResponse.class
+        );
+
+        return results.getMappedResults();
+    }
 }
